@@ -1,0 +1,27 @@
+﻿@page
+@model PrivacyModel
+@{
+    ViewData["Title"] = "Privacy Policy";
+}
+<!-- Privacy Page View
+    - Here you will use a if…else if…else statements and a for loop to display a happy birthday message.
+    - One line for each birthday someone has had.  So if they are 6 you will have six lines.
+    - The line should say “Happy {i} birthday {Person.Name}!”
+    - Don’t worry about the st, nd, rd, th after the {i}.  This is called an ordinal and there are ways we could figure this out but it isn’t necessary.
+    - If PersonModel is null or [PersonModel.Name](http://PersonModel.Name) is empty the page should display “No birthdays today :(” using an <h1> tag instead.
+    - If PersonModel.Age is ≤ 0 page should just display “{Person.Name} is {Person.Age} years old?  Are you sure?” using an <h1> tag instead.-->
+@if (Model.PersonModel == null || string.IsNullOrWhiteSpace(Model.PersonModel.Name))
+{
+    <h1>No birthdays today :(</h1>
+}
+else if (Model.PersonModel.Age <= 0)
+{
+    <h1>@Model.PersonModel.Name is @Model.PersonModel.Age years old? Are you sure?</h1>
+}
+else
+{
+    @for (int i = 1; i <= Model.PersonModel.Age; i++)
+    {
+        <div>Happy @i birthday @Model.PersonModel.Name!</div>
+    }
+}
